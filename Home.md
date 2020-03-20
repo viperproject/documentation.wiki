@@ -7,10 +7,6 @@
 [Carbon]: https://bitbucket.org/viperproject/carbon "Carbon"
 [Boogie]: https://github.com/boogie-org/boogie "Boogie"
 
-# Table of Contents
-
-[TOC]
-
 # Getting Started with Viper
 
 This wiki introduces the Viper toolset, and in particular gives instructions on how to set up and experiment with the various tools. For a general overview of Viper, please see our [home page](http://www.pm.inf.ethz.ch/research/viper.html), and our list of [repositories](https://bitbucket.org/viperproject/) on Bitbucket.
