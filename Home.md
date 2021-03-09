@@ -256,22 +256,19 @@ Carbon is a verifier based verification condition generation (via an encoding in
 * [Silver](#markdown-header-the-silver-language)
 * [Boogie][Boogie] (see following instructions)
 
-Boogie is an intermediate language implemented in C# by Microsoft Research. On Linux and Mac OS X platforms it requires [Mono](http://www.mono-project.com/).
-
+Boogie is an intermediate language implemented in C# by Microsoft Research. Compiling it requires the [.NET Core SDK](https://dotnet.microsoft.com/download). For the Viper release 01/2021 we use the commit: https://github.com/boogie-org/boogie/commit/bae82d3a7b383161f1c42312555cc9548ce23733 (which is built using .NET Core Version 3.1).
+Boogie can be compiled as follows (on Windows, Mac, and Linux), assuming .NET Core is included in the Path environment variable:
 ```
-$ mkdir boogie
-$ cd boogie
-$ git clone https://github.com/boogie-org/boogie.git .
-$ curl -L -o nuget.exe https://nuget.org/nuget.exe
-$ mono ./nuget.exe restore Source/Boogie.sln
-$ xbuild Source/Boogie.sln
-$ cd Binaries
-$ printf '#!/bin/sh\n/usr/local/bin/mono %s/Boogie.exe \"$@\"\n' `pwd` > boogie
-$ chmod +x boogie
-$ ln -s /usr/local/bin/z3 z3.exe
+dotnet build -c Release Source/Boogie.sln
 ```
+The compiled Boogie binary on Mac and Linux is given by `Source/BoogieDriver/bin/Release/${FRAMEWORK}/BoogieDriver` and on Windows it is given by `Source/BoogieDriver/bin/Release/${FRAMEWORK}/BoogieDriver.exe`. If .NET Core 3.1 is used, then `${FRAMEWORK}` is given by `netcoreapp3.1`.
 
-**Note for Mac OS X**: C# produces `.exe` binaries which are non-native for Mac OS X and, therefore, cannot be executed directly without some changes in the system. The workaround is to use a shell wrapper as shown below. For more details, see http://www.mono-project.com/archived/guiderunning_mono_applications/.
+
+
+
+
+
+
 
 ### Compilation
 
