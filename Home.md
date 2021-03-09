@@ -315,4 +315,4 @@ $ sbt assembly
 	
 * Carbon also comes with a batch file that you can use to run Carbon on Windows by running `carbon.bat [options] <path to Viper file>`.
 	
-* Finally, you can also run Carbon from [Visual Studio Code](#markdown-header-viper-plugin-for-visual-studio-code).
+* Finally, you can also run Carbon from [Visual Studio Code](#viper-plugin-for-visual-studio-code).
