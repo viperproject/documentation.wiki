@@ -263,6 +263,8 @@ dotnet build -c Release Source/Boogie.sln
 ```
 The compiled Boogie binary on Mac and Linux is given by `Source/BoogieDriver/bin/Release/${FRAMEWORK}/BoogieDriver` and on Windows it is given by `Source/BoogieDriver/bin/Release/${FRAMEWORK}/BoogieDriver.exe`. `${FRAMEWORK}` indicates which version of .NET Core is used. If .NET Core 3.1 is used, then `${FRAMEWORK}` is given by `netcoreapp3.1`.
 
+If compilation leads to an error due to something related to "GitVersion", then set the environment variable `BOOGIE_NO_GITVERSION` to 1.
+
 ### Compilation
 
 * Obtain the Carbon source code. Checkout the Carbon Bitbucket [repository][Carbon]. Place the contents in a `carbon` subdirectory of your Viper directory.
