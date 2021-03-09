@@ -261,14 +261,7 @@ Boogie can be compiled as follows (on Windows, Mac, and Linux), assuming .NET Co
 ```
 dotnet build -c Release Source/Boogie.sln
 ```
-The compiled Boogie binary on Mac and Linux is given by `Source/BoogieDriver/bin/Release/${FRAMEWORK}/BoogieDriver` and on Windows it is given by `Source/BoogieDriver/bin/Release/${FRAMEWORK}/BoogieDriver.exe`. If .NET Core 3.1 is used, then `${FRAMEWORK}` is given by `netcoreapp3.1`.
-
-
-
-
-
-
-
+The compiled Boogie binary on Mac and Linux is given by `Source/BoogieDriver/bin/Release/${FRAMEWORK}/BoogieDriver` and on Windows it is given by `Source/BoogieDriver/bin/Release/${FRAMEWORK}/BoogieDriver.exe`. `${FRAMEWORK}` indicates which version of .NET Core is used. If .NET Core 3.1 is used, then `${FRAMEWORK}` is given by `netcoreapp3.1`.
 
 ### Compilation
 
