@@ -257,10 +257,16 @@ Carbon is a verifier based verification condition generation (via an encoding in
 * [Boogie][Boogie] (see following instructions)
 
 Boogie is an intermediate language implemented in C# by Microsoft Research. Compiling it requires the [.NET Core SDK](https://dotnet.microsoft.com/download). For the Viper release 01/2021 we use the commit: https://github.com/boogie-org/boogie/commit/bae82d3a7b383161f1c42312555cc9548ce23733 (which is built using .NET Core Version 3.1).
-Boogie can be compiled as follows (on Windows, Mac, and Linux), assuming .NET Core is included in the Path environment variable:
+Boogie can be compiled as follows (on Windows, Mac, and Linux), assuming .NET Core is included in the Path environment variable and the commit indicated above is used:
+```
+dotnet build -c Release Source/Boogie-NetCore.sln
+```
+For newer Boogie versions, `Source/Boogie-NetCore.sln` may not exist anymore, in which case the compilation command is given by
 ```
 dotnet build -c Release Source/Boogie.sln
 ```
+However, Carbon has not been tested with such newer versions yet.
+
 The compiled Boogie binary on Mac and Linux is given by `Source/BoogieDriver/bin/Release/${FRAMEWORK}/BoogieDriver` and on Windows it is given by `Source/BoogieDriver/bin/Release/${FRAMEWORK}/BoogieDriver.exe`. `${FRAMEWORK}` indicates which version of .NET Core is used. If .NET Core 3.1 is used, then `${FRAMEWORK}` is given by `netcoreapp3.1`.
 
 If compilation leads to an error due to something related to "GitVersion", then set the environment variable `BOOGIE_NO_GITVERSION` to 1.
