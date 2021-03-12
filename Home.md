@@ -1,15 +1,15 @@
 [Oracle]: http://www.oracle.com/technetwork/java/javase/downloads/index.html "Oracle"
 [SBT]: http://www.scala-sbt.org/ "SBT"
 [Mercurial]: https://www.mercurial-scm.org "Mercurial"
-[Silver]: https://bitbucket.org/viperproject/silver "Silver"
+[Silver]: https://github.com/viperproject/silver "Silver"
 [Z3]: https://github.com/Z3Prover "Z3"
-[Silicon]: https://bitbucket.org/viperproject/silicon "Silicon"
-[Carbon]: https://bitbucket.org/viperproject/carbon "Carbon"
+[Silicon]:https://github.com/viperproject/silicon "Silicon"
+[Carbon]: https://github.com/viperproject/carbon "Carbon"
 [Boogie]: https://github.com/boogie-org/boogie "Boogie"
 
 # Getting Started with Viper
 
-This wiki introduces the Viper toolset, and in particular gives instructions on how to set up and experiment with the various tools. For a general overview of Viper, please see our [home page](http://www.pm.inf.ethz.ch/research/viper.html), and our list of [repositories](https://bitbucket.org/viperproject/) on Bitbucket.
+This wiki introduces the Viper toolset, and in particular gives instructions on how to set up and experiment with the various tools. For a general overview of Viper, please see our [home page](http://www.pm.inf.ethz.ch/research/viper.html), and our list of [repositories](https://github.com/viperproject/) on GitHub.
 
 If you want to quickly try Viper without installing it, check out the [Viper Online](#markdown-header-viper-online) section.
 For the best interactive experience, try the [Viper plugin for Visual Studio Code](#markdown-header-viper-plugin-for-visual-studio-code).
@@ -25,15 +25,15 @@ You can see examples and experiment immediately with the Viper tools at [Viper O
 
 To install the Viper plugin for Visual Studio Code follow the instructions at <http://www.pm.inf.ethz.ch/research/viper/downloads.html>.
 
-Alternativelly, refer to the plugin's [repository](https://bitbucket.org/viperproject/viper-ide/src/default/) or to the [plugin's page on Visual Studio's Marketplace](https://marketplace.visualstudio.com/items?itemName=viper-admin.viper).
+Alternativelly, refer to the plugin's [repository](https://github.com/viperproject/viper-ide) or to the [plugin's page on Visual Studio's Marketplace](https://marketplace.visualstudio.com/items?itemName=viper-admin.viper).
 
-For step-by-step instructions regarding how to install or use the plugin, refer to <https://bitbucket.org/viperproject/viper-ide/wiki/Home>.
+For step-by-step instructions regarding how to install or use the plugin, refer to <https://github.com/viperproject/viper-ide/wiki>.
 
 ### Binary Packages
 
 #### Ubuntu Linux 64bit
 
-For Ubuntu Linux, we have a repository from which you can install Viper tools. The repository is still in beta, please report all problems at the [issue tracker](https://bitbucket.org/viperproject/viper-linux-dev/issues?status=new&status=open).
+For Ubuntu Linux, we have a repository from which you can install Viper tools. The repository is still in beta, please report all problems at the [issue tracker](https://github.com/viperproject/viper-linux-dev/issues).
 
 1. Add our public key to the known key list:
 
@@ -54,15 +54,10 @@ For Ubuntu Linux, we have a repository from which you can install Viper tools. T
         echo 'field a: Int' > /tmp/test.sil
         silicon /tmp/test.sil
 
-If you want to use Carbon, you need to install [Mono](http://www.mono-project.com/) additionally:
-
-    sudo apt-get install mono-complete
-
 #### Mac OS X
 
-For Mac OS X, we have a Homebrew tap. The tap is still in beta, please report all problems at the [issue tracker](https://bitbucket.org/viperproject/viper-linux-dev/issues?status=new&status=open).
+For Mac OS X, we have a Homebrew tap. The tap is still in beta, please report all problems at the [issue tracker](https://github.com/viperproject/viper-linux-dev/issues).
 
-0. Install [Mono](http://www.mono-project.com/).
 1. Enable tap:
 
         brew tap vakaras/viper
@@ -153,12 +148,12 @@ For historical reasons, the component that defines the Viper intermediate langua
 
 ### Compilation
 
-* Obtain the Silver source code. Checkout the Silver Bitbucket [repository][Silver]. Place the contents in a `silver` subdirectory of your Viper directory.
+* Obtain the Silver source code. Checkout the Silver GitHub [repository][Silver]. Place the contents in a `silver` subdirectory of your Viper directory.
 
 ```
 $ mkdir silver
 $ cd silver
-$ hg clone https://bitbucket.org/viperproject/silver .
+$ git clone https://github.com/viperproject/silver/ .
 ```
 
 * From a command-prompt, run `sbt compile` in your `silver` subdirectory. You may need an internet connection, to allow SBT to download any dependencies. This should result in a successful compilation.
@@ -193,12 +188,12 @@ Silicon is a verifier based on symbolic execution.
 
 ### Compilation
 
-* Obtain the Silicon source code. Checkout the Silicon Bitbucket [repository][Silicon]. Place the contents in a `silicon` subdirectory of your Viper directory.
+* Obtain the Silicon source code. Checkout the Silicon GitHub [repository][Silicon]. Place the contents in a `silicon` subdirectory of your Viper directory.
 
 ```
 $ mkdir silicon
 $ cd silicon
-$ hg clone https://bitbucket.org/viperproject/silicon .
+$ git clone https://github.com/viperproject/silicon .
 ```
 
 * From the `silicon` subdirectory, create a symbolic link to the directory where you installed silver. On Linux and Mac OS X, type:
@@ -273,12 +268,12 @@ If compilation leads to an error due to something related to "GitVersion", then 
 
 ### Compilation
 
-* Obtain the Carbon source code. Checkout the Carbon Bitbucket [repository][Carbon]. Place the contents in a `carbon` subdirectory of your Viper directory.
+* Obtain the Carbon source code. Checkout the Carbon GitHub [repository][Carbon]. Place the contents in a `carbon` subdirectory of your Viper directory.
 
 ```
 $ mkdir carbon
 $ cd carbon
-$ hg clone https://bitbucket.org/viperproject/carbon .
+$ git clone https://github.com/viperproject/carbon .
 ```
 
 * Create a symbolic link to the directory where you installed silver. On Linux and Mac OS X, type:
