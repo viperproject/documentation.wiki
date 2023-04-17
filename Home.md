@@ -11,14 +11,9 @@
 
 This wiki introduces the Viper toolset, and in particular gives instructions on how to set up and experiment with the various tools. For a general overview of Viper, please see our [home page](http://www.pm.inf.ethz.ch/research/viper.html), and our list of [repositories](https://github.com/viperproject/) on GitHub.
 
-If you want to quickly try Viper without installing it, check out the [Viper Online](#markdown-header-viper-online) section.
 For the best interactive experience, try the [Viper plugin for Visual Studio Code](#markdown-header-viper-plugin-for-visual-studio-code).
-If you just need a command line version of the tool, refer to the [Binary Packages](#markdown-header-binary-packages) section.
+If you want to quickly try Viper without installing it, check out the [Viper Online](#markdown-header-viper-online) section.
 If you need to develop Viper, or if you want to be sure to use the latest version, refer to the [Source Compilation](#markdown-header-source-compilation) section.
-
-### Viper Online
-
-You can see examples and experiment immediately with the Viper tools at [Viper Online](http://boogiebox2.inf.ethz.ch:1001/viperonline/).
 
 
 ### Viper Plugin for Visual Studio Code
@@ -29,63 +24,23 @@ Alternativelly, refer to the plugin's [repository](https://github.com/viperproje
 
 For step-by-step instructions regarding how to install or use the plugin, refer to <https://github.com/viperproject/viper-ide/wiki>.
 
-### Binary Packages
+### Viper Online
 
-#### Ubuntu Linux 64bit
-
-For Ubuntu Linux, we have a repository from which you can install Viper tools. The repository is still in beta, please report all problems at the [issue tracker](https://github.com/viperproject/viper-linux-dev/issues).
-
-1. Add our public key to the known key list:
-
-        wget -c http://pmserver.inf.ethz.ch/viper/debs/xenial/key.asc -O /tmp/key.asc
-        sudo apt-key add /tmp/key.asc
-
-2. Add the repository to the repositories list:
-
-        echo 'deb http://pmserver.inf.ethz.ch/viper/debs/xenial /' | sudo tee /etc/apt/sources.list.d/viper.list
-
-3. Update the package list and install Viper:
-
-        sudo apt-get update
-        sudo apt-get install viper
-
-4. Test:
-
-        echo 'field a: Int' > /tmp/test.sil
-        silicon /tmp/test.sil
-
-#### Mac OS X
-
-For Mac OS X, we have a Homebrew tap. The tap is still in beta, please report all problems at the [issue tracker](https://github.com/viperproject/viper-linux-dev/issues).
-
-1. Enable tap:
-
-        brew tap vakaras/viper
-
-2. Install Viper:
-
-        brew install viper
-
-3. Test:
-
-        echo 'field x: Int' >> test.sil
-        silicon test.sil
+You can see examples and experiment immediately with the Viper tools at [Viper Examples Online](http://viper.ethz.ch/examples/blank-example.html).
 
 ### Source Compilation
 
-For general use we recommend compiling the tools from source. The Viper tools are written in Scala, and are compiled using [SBT][SBT]. Compilation should work on all major platforms (Windows/Mac/Linux). In all cases, you will need a  version of SBT on your machine, as well as a recent version of [Java][Oracle].
+For general use we recommend compiling the tools from source. The Viper tools are written in Scala, and are compiled using [SBT][SBT]. Compilation should work on all major platforms (Windows/Mac/Linux). In all cases, you will need a  version of SBT on your machine, as well as a recent version of [Java][Oracle] (Version 11 or newer).
 
 You will need to set up one (or both) of our two backend verifiers, [Silicon](#markdown-header-the-silicon-backend) and [Carbon](#markdown-header-the-carbon-backend), along with its dependencies. The instructions for setting up the individual projects are described below.
 
 # Installation Requirements
 
-It is recommended to install the Viper tools as project-named subfolders under a common Viper directory. For example, a directory for the Viper tools might include subdirectories named `silver`, `silicon`, `carbon`, etc. The instructions below assume that you have chosen such a top-level Viper folder.
-
 # Common Dependencies
 
 #### 1. [Java JRE][Oracle] (or [Java JDK][Oracle] for developers)
 
-The tested and recommended version to use is Java 8.
+The tested and recommended version to use is Java 11.
 
 #### 2. [SBT][SBT]
 
@@ -93,58 +48,25 @@ The tested and recommended version to use is Java 8.
 | ------- | ----- | -------- |
 | [Instructions](https://www.scala-sbt.org/1.x/docs/Installing-sbt-on-Windows.html) | [Instructions](https://www.scala-sbt.org/1.x/docs/Installing-sbt-on-Linux.html) | [Instructions](https://www.scala-sbt.org/1.x/docs/Installing-sbt-on-Mac.html) |
 
-#### 3. [Mercurial][Mercurial]
+#### 3. [Z3][Z3]
 
-| Windows | Linux | Mac OS X |
-| ------- | ----- | -------- |
-| [Instructions](https://www.mercurial-scm.org/wiki/Download#Windows) | [Instructions](https://www.mercurial-scm.org/wiki/Download#Linux_.28.deb.29) | [Instructions](https://www.mercurial-scm.org/wiki/Download#Mac_OS_X) |
-
-#### 4. [Z3][Z3]
-
-There are three options:
+Viper is tested with Z3 version 4.8.7. Other versions may also work, but could exhibit worse performace. 
+There are two options to install Z3:
 
 * Obtain a stable Z3 pre-compiled binary from the Z3 GitHub [repository](https://github.com/Z3Prover/z3/releases) (recommended).
 
-* Alternatively, obtain a nightly Z3 pre-compiled binary from the Z3 GitHub [repository](https://github.com/Z3Prover/bin) (not recommended).
+* Alternatively, obtain the Z3 source code from the Z3 GitHub [repository](https://github.com/Z3Prover/z3) and build Z3.
 
-* Alternatively, obtain the Z3 source code from the Z3 GitHub [repository](https://github.com/Z3Prover/z3) and build Z3 (not recommended).
-
-**Linux**
-
-```
-$ mkdir z3 
-$ cd z3
-$ git clone https://github.com/Z3Prover/z3.git .
-$ mkdir build
-$ cd build
-$ make
-$ make install PREFIX=/usr/local
-``` 
-
-**Mac OS X**
-
-```
-$ mkdir z3
-$ cd z3
-$ git clone https://github.com/Z3Prover/z3.git .
-$ CXX=clang++ CC=clang python scripts/mk_make.py
-$ mkdir build
-$ cd build
-$ make
-$ sudo make install
-```
-
-**Warning**: do *not* use Z3 4.1.1 because it contains an unsoundness bug. It is recommended to use the latest version of Z3 (currently 4.8.3).
 
 # The [Viper intermediate language][Silver]
 
-For historical reasons, the component that defines the Viper intermediate language -- including its parser, typechecker, AST -- is called "Silver". It is used as a library by the Viper backends (Silicon and Carbon).
+For historical reasons, the component that defines the Viper intermediate language -- including its parser, typechecker, AST -- is called "Silver". It is used as a library by the Viper backends (Silicon and Carbon). Usually, it is not useful to clone or compile Silver independently (i.e., without one of the backend verifiers); thus, for most purposes, we recommend skipping this section and directly installing a backend (which will install Silver as a dependency).
+
 
 ### Dependencies
 
 * [Java](#markdown-header-1-java-jre-or-java-jdk-for-developer)
 * [SBT](#markdown-header-2-sbt)
-* [Mercurial](#markdown-header-3-mercurial)
 
 ### Compilation
 
@@ -182,33 +104,20 @@ Silicon is a verifier based on symbolic execution.
 
 * [Java](#markdown-header-1-java-jre-or-java-jdk-for-developer)
 * [SBT](#markdown-header-2-sbt)
-* [Mercurial](#markdown-header-3-mercurial)
 * [Z3](#markdown-header-4-z3)
 * [Silver](#markdown-header-the-silver-language)
 
 ### Compilation
 
-* Obtain the Silicon source code. Checkout the Silicon GitHub [repository][Silicon]. Place the contents in a `silicon` subdirectory of your Viper directory.
+* Obtain the Silicon source code. Checkout the Silicon GitHub [repository][Silicon] along with its submodule Silver. Place the contents in a `silicon` subdirectory of your Viper directory.
 
 ```
 $ mkdir silicon
 $ cd silicon
-$ git clone https://github.com/viperproject/silicon .
+$ git clone --recursive https://github.com/viperproject/silicon .
 ```
 
-* From the `silicon` subdirectory, create a symbolic link to the directory where you installed silver. On Linux and Mac OS X, type:
-
-```
-$ ln -s ../silver
-```
-
-* On Windows, type:
-
-```
-$ mklink /D silver ..\silver
-```
-
-* From a command-prompt, run `sbt compile` in your `silicon` subdirectory. You may need an internet connection, to allow SBT to download any dependencies. This should result in a successful compilation.
+* From a command-prompt, run `sbt compile` in your `silicon` subdirectory. You may need an internet connection, to allow SBT to download any dependencies. This should result in a successful compilation of both Silver and Silicon.
 
 ```
 $ sbt compile
@@ -216,7 +125,7 @@ $ sbt compile
 
 * In order to run Silicon, you need to specify the location of an appropriate Z3 executable. You can do this via setting an environment variable `Z3_EXE`, or by passing `--z3Exe <path to z3>` as a command line option (which overrides any environment variable) to Silicon. In order to run the test suite via SBT, we recommend the environment variables approach.
 
-* You can run the Silicon regressiont tests with `sbt test` in the same `silicon` subdirectory. This will compile Silicon, run the test suite and analyse the results. There should be no test failure. The test suite can be found in `../silver/src/test/resources/`.
+* You can run the Silicon regression tests with `sbt test` in the same `silicon` subdirectory. This will compile Silicon, run the test suite and analyse the results. There should be no test failure. The test suite can be found in `../silver/src/test/resources/`.
 
 ```
 $ sbt test
@@ -246,46 +155,25 @@ Carbon is a verifier based verification condition generation (via an encoding in
 
 * [Java](#markdown-header-1-java-jre-or-java-jdk-for-developer)
 * [SBT](#markdown-header-2-sbt)
-* [Mercurial](#markdown-header-3-mercurial)
 * [Z3](#markdown-header-4-z3)
 * [Silver](#markdown-header-the-silver-language)
 * [Boogie][Boogie] (see following instructions)
 
-Boogie is an intermediate language implemented in C# by Microsoft Research. Compiling it requires the [.NET Core SDK](https://dotnet.microsoft.com/download). For the Viper release 01/2021 we use the commit: https://github.com/boogie-org/boogie/commit/bae82d3a7b383161f1c42312555cc9548ce23733 (which is built using .NET Core Version 3.1).
-Boogie can be compiled as follows (on Windows, Mac, and Linux), assuming .NET Core is included in the Path environment variable and the commit indicated above is used:
-```
-dotnet build -c Release Source/Boogie-NetCore.sln
-```
-For newer Boogie versions, `Source/Boogie-NetCore.sln` may not exist anymore, in which case the compilation command is given by
-```
-dotnet build -c Release Source/Boogie.sln
-```
-However, Carbon has not been tested with such newer versions yet.
+Boogie is an intermediate language implemented in C# by Microsoft Research. Compiling it requires the [.NET Core SDK](https://dotnet.microsoft.com/download). For the Viper release 01/2023 we recommend Boogie version 2.15.9: https://github.com/boogie-org/boogie/releases/tag/v2.15.9 .
 
-The compiled Boogie binary on Mac and Linux is given by `Source/BoogieDriver/bin/Release/${FRAMEWORK}/BoogieDriver` and on Windows it is given by `Source/BoogieDriver/bin/Release/${FRAMEWORK}/BoogieDriver.exe`. `${FRAMEWORK}` indicates which version of .NET Core is used. If .NET Core 3.1 is used, then `${FRAMEWORK}` is given by `netcoreapp3.1`.
+However, Carbon may also work with older or newer versions of Boogie.
 
-If compilation leads to an error due to something related to "GitVersion", then set the environment variable `BOOGIE_NO_GITVERSION` to 1.
+The compiled Boogie binary on Mac and Linux is given by `Source/BoogieDriver/bin/Release/${FRAMEWORK}/BoogieDriver` and on Windows it is given by `Source/BoogieDriver/bin/Release/${FRAMEWORK}/BoogieDriver.exe`. `${FRAMEWORK}` indicates which version of .NET Core is used. 
+
 
 ### Compilation
 
-* Obtain the Carbon source code. Checkout the Carbon GitHub [repository][Carbon]. Place the contents in a `carbon` subdirectory of your Viper directory.
+* Obtain the Carbon source code. Checkout the Carbon GitHub [repository][Carbon] along with its submodule Silver. Place the contents in a `carbon` subdirectory of your Viper directory.
 
 ```
 $ mkdir carbon
 $ cd carbon
-$ git clone https://github.com/viperproject/carbon .
-```
-
-* Create a symbolic link to the directory where you installed silver. On Linux and Mac OS X, type:
-
-```
-$ ln -s ../silver
-```
-
-* On Windows, type:
-
-```
-$ mklink /D silver ..\silver
+$ git clone --recursive https://github.com/viperproject/carbon .
 ```
 
 * From a command-prompt, run `sbt compile` in your `carbon` subdirectory. You may need an internet connection, to allow SBT to download any dependencies. This should result in a successful compilation.
